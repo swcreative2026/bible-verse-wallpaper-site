@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #14221e;
+  background: #f3f7f5;
+  --muted: #52635b;
+  --link: #0b4d42;
+  --surface: #ffffff;
+  --line: #c8d9d1;
+  --focus: #5847b0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f2f7f5;
+    background: #0c1512;
+    --muted: #a8b7b1;
+    --link: #a8e6d2;
+    --surface: #14201c;
+    --line: #385149;
+    --focus: #b5a8ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-inline: clamp(1rem, 5vw, 3rem);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.17em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 0.25rem;
+}
+
+.site-header,
+.page,
+.site-footer {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.site-header,
+.site-header nav,
+.site-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.site-header {
+  justify-content: space-between;
+  min-height: 4rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.5rem;
+}
+
+.site-header a,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.brand {
+  gap: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.page {
+  padding-block: clamp(1.75rem, 6vw, 4rem);
+}
+
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0.65rem 0 0;
+}
+
+section,
+.page-links {
+  margin-top: 2rem;
+}
+
+.date {
+  margin-bottom: 1.3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-card,
+.page-links a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 1.15rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.page-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.8rem;
+}
+
+.page-links a {
+  font-weight: 700;
+}
+
+.site-footer {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-block: 0.35rem 1rem;
+  font-size: 0.95rem;
+}
+
+.app-icon {
+  margin-bottom: 0.65rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
